@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finanzas Personales</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Mis Finanzas Personales</h1>
+      <p>Registra gastos, ingresos, inversiones y ahorros desde tu teléfono.</p>
+    </header>
+
+    <section class="summary" aria-label="Resumen financiero">
+      <article>
+        <h2>Saldo total</h2>
+        <p id="balance">$0.00</p>
+      </article>
+      <article>
+        <h2>Gastos del mes</h2>
+        <p id="expenses">$0.00</p>
+      </article>
+      <article>
+        <h2>Ingresos del mes</h2>
+        <p id="income">$0.00</p>
+      </article>
+    </section>
+
+    <section class="quick-card" aria-label="Carga rápida de gasto con tarjeta">
+      <h2>Registrar gasto con tarjeta (rápido)</h2>
+      <form id="quick-expense-form" class="stacked-form">
+        <label>
+          ¿Qué compraste?
+          <input name="description" type="text" placeholder="Ej. Supermercado" required />
+        </label>
+        <div class="row">
+          <label>
+            Monto
+            <input name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required />
+          </label>
+          <label>
+            Categoría
+            <select name="category" required>
+              <option value="Alimentación">Alimentación</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Hogar">Hogar</option>
+              <option value="Salud">Salud</option>
+              <option value="Entretenimiento">Entretenimiento</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            Tipo de gasto
+            <select name="expenseType" required>
+              <option value="variable">Variable</option>
+              <option value="fijo">Fijo</option>
+            </select>
+          </label>
+          <label>
+            Fecha
+            <input name="date" type="date" required />
+          </label>
+        </div>
+        <button type="submit">Guardar gasto</button>
+      </form>
+    </section>
+
+    <section class="records" aria-label="Registro de movimientos">
+      <h2>Agregar otro movimiento</h2>
+      <form id="movement-form" class="stacked-form">
+        <div class="row">
+          <label>
+            Tipo
+            <select name="type" required>
+              <option value="income">Ingreso</option>
+              <option value="investment">Inversión</option>
+              <option value="saving">Ahorro</option>
+            </select>
+          </label>
+          <label>
+            Monto
+            <input name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required />
+          </label>
+        </div>
+        <div class="row">
+          <label>
+            Descripción
+            <input name="description" type="text" placeholder="Ej. Sueldo / Fondo indexado" required />
+          </label>
+          <label>
+            Fecha
+            <input name="date" type="date" required />
+          </label>
+        </div>
+        <button type="submit">Guardar movimiento</button>
+      </form>
+    </section>
+
+    <section class="breakdown" aria-label="Desglose de gastos">
+      <article>
+        <h2>Gastos fijos</h2>
+        <ul id="fixed-expenses-list" class="item-list"></ul>
+      </article>
+      <article>
+        <h2>Gastos variables</h2>
+        <ul id="variable-expenses-list" class="item-list"></ul>
+      </article>
+      <article>
+        <h2>Ingresos</h2>
+        <ul id="income-list" class="item-list"></ul>
+      </article>
+      <article>
+        <h2>Inversiones y ahorros</h2>
+        <ul id="wealth-list" class="item-list"></ul>
+      </article>
+    </section>
+  </main>
+
+  <template id="list-item-template">
+    <li>
+      <div>
+        <strong class="item-title"></strong>
+        <small class="item-meta"></small>
+      </div>
+      <span class="item-amount"></span>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
